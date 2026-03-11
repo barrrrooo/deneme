@@ -159,6 +159,11 @@ app.get('*', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 
-app.listen(PORT, () => {
-  console.log(`Forum running at http://localhost:${PORT}`);
+app.listen(PORT, '0.0.0.0', () => {
+  const { networkInterfaces } = require('os');
+  const nets = networkInterfaces();
+  const ips = Object.values(nets).flat().filter(n => n.family === 'IPv4' && !n.internal).map(n => n.address);
+  console.log(`Forum running at:`);
+  console.log(`  Local:   http://localhost:${PORT}`);
+  ips.forEach(ip => console.log(`  Network: http://${ip}:${PORT}`));
 });
